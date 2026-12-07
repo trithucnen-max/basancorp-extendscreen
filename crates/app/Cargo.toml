@@ -1,0 +1,16 @@
+[package]
+name = "basancorp-es-app"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+basancorp-es-core.workspace = true
+eframe.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+basancorp-es-mac.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+basancorp-es-win.workspace = true

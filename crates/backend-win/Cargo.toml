@@ -1,0 +1,9 @@
+[package]
+name = "basancorp-es-win"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+basancorp-es-core.workspace = true
