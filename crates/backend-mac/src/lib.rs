@@ -44,6 +44,11 @@ impl ScreenBackend for MacBackend {
         let mut apps = Vec::new();
 
         for line in stdout.lines() {
+            if line.contains("/System/Library/CoreServices/")
+                || line.contains("/System/Library/PrivateFrameworks/")
+            {
+                continue;
+            }
             if let Some(app_pos) = line.find(".app/Contents/MacOS/") {
                 let app_path = &line[..app_pos + 4];
                 if let Some(name) = std::path::Path::new(app_path)
@@ -86,6 +91,8 @@ impl ScreenBackend for MacBackend {
                 DisplayInfo {
                     id,
                     name: format!("Display {id}"),
+                    x: bounds.origin.x as i32,
+                    y: bounds.origin.y as i32,
                     width: bounds.size.width as u32,
                     height: bounds.size.height as u32,
                     is_primary: d.is_main(),
