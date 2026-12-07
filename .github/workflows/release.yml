@@ -47,9 +47,9 @@ jobs:
       - name: Package Windows .exe
         if: runner.os == 'Windows'
         run: |
-          mkdir dist
-          copy "target\${{ matrix.target }}\release\basancorp-es-app.exe" "dist\ExtendScreen.exe"
-          Compress-Archive -Path "dist\ExtendScreen.exe" -DestinationPath "${{ matrix.artifact }}.zip"
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item "target\${{ matrix.target }}\release\basancorp-es-app.exe" "dist\ExtendScreen.exe" -Force
+          Compress-Archive -Path "dist\ExtendScreen.exe" -DestinationPath "${{ matrix.artifact }}.zip" -Force
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

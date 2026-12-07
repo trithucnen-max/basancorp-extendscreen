@@ -46,6 +46,9 @@ impl ScreenBackend for MacBackend {
         for line in stdout.lines() {
             if line.contains("/System/Library/CoreServices/")
                 || line.contains("/System/Library/PrivateFrameworks/")
+                || line.contains("Helper")
+                || line.contains("Agent")
+                || line.contains("Sync")
             {
                 continue;
             }
